@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - MonEntreprise</title>
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <a class="navbar-brand" href="/">MonEntreprise</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item"><a class="nav-link" href="/">Accueil</a></li>
+        <li class="nav-item"><a class="nav-link" href="/about">À propos</a></li>
+        <li class="nav-item"><a class="nav-link" href="/services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container mt-5">
+    <h1 class="text-center">Contactez-nous</h1>
+    
+    <!-- Optionnel : Afficher un message de succès si l'URL contient ?success=1 -->
+    <div id="success-message" class="alert alert-success d-none text-center">
+      Votre message a bien été envoyé !
+    </div>
+
+    <!-- LES MODIFICATIONS SONT ICI : action="/contact" et method="POST" -->
+    <form action="/contact" method="POST">
+      <div class="form-group">
+        <label for="name">Nom</label>
+        <!-- Ajout de name="name" et required -->
+        <input type="text" class="form-control" id="name" name="name" placeholder="Votre nom" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <!-- Ajout de name="email" et required -->
+        <input type="email" class="form-control" id="email" name="email" placeholder="Votre email" required>
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <!-- Ajout de name="message" et required -->
+        <textarea class="form-control" id="message" name="message" rows="4" placeholder="Votre message" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Envoyer</button>
+    </form>
+  </div>
+
+  <!-- Petit script pour afficher le message de succès si on revient avec ?success=1 -->
+  <script>
+    if (window.location.search.includes('success=1')) {
+      document.getElementById('success-message').classList.remove('d-none');
+    }
+  </script>
+
+</body>
+</html>
